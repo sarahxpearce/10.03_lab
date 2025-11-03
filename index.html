@@ -1,25 +1,84 @@
-<!doctype html>
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>CS208 - Starter Code (UPDATE ME)!</title>
-  <meta name="description" content="">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <title>Starting Lineup</title>
 </head>
-
 <body>
-  <h1>HTML Rocks!!</h1>
-  <ul>
-  <li><a href="/hello">Click here to say hello</a></li>
-  <li><button id="hello-link">Click Me!</button></li>
-  <li><button id="joke-button">Dad Joke!</button></li>
-  <script src="script.js"></script>
-  </ul>
-  <img src="funny.png" alt="Funny Image" width="300" height="200">
+  <h1>Starting Lineup</h1>
 
-  <h2 id="joke-display"></h2>
+  <form id="lineupForm">
+    <fieldset>
+      <legend>Status:</legend>
+      <p>
+        <input type="radio" id="statusDraft" name="status" value="Draft">
+        <label for="statusDraft">Draft</label>
+        <input type="radio" id="statusFinal" name="status" value="Final" checked>
+        <label for="statusFinal">Final</label>
+      </p>
+    </fieldset>
+
+    <p>
+      <label for="gameDate">Date:</label>
+      <select id="gameDate" name="gameDate" required>
+        <option value="March 20">March 20</option>
+        <option value="March 24">March 24</option>
+        <option value="April 2">April 2</option>
+        <option value="April 6">April 6</option>
+        <option value="April 13">April 13</option>
+      </select>
+    </p>
+
+    <fieldset>
+      <legend>Players:</legend>
+      <p>
+        <input type="checkbox" id="p1" name="players" value="Jennifer Lawrence">
+        <label for="p1">Hello Kitty</label><br>
+        <input type="checkbox" id="p2" name="players" value="Jodie Comer">
+        <label for="p2">Chococat</label><br>
+        <input type="checkbox" id="p3" name="players" value="Bill Hader">
+        <label for="p3">Cinnamoroll</label><br>
+        <input type="checkbox" id="p4" name="players" value="Kristen Bell">
+        <label for="p4">Pompompurin</label><br>
+        <input type="checkbox" id="p5" name="players" value="John Mulaney">
+        <label for="p5">Pochacco</label>
+      </p>
+    </fieldset>
+
+    <p>
+      <input type="submit" id="submitBtn" value="Submit">
+    </p>
+  </form>
+
+  <div id="output" aria-live="polite"></div>
+
+  <script>
+    document.getElementById('submitBtn').addEventListener('click', myLineUp);
+    document.getElementById('lineupForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+    });
+
+    function myLineUp(event) {
+      event.preventDefault();
+
+      const form = document.getElementById('lineupForm');
+      const statusNode = form.querySelector('input[name="status"]:checked');
+      const status = statusNode ? statusNode.value : '';
+      const gameDate = form.gameDate.value;
+      const players = Array.from(form.querySelectorAll('input[name="players"]:checked'))
+        .map(cb => cb.value);
+
+      console.log('Status:', status);
+      console.log('Game Date:', gameDate);
+      console.log('Players:', players);
+
+      const summary =
+        'Status: ' + status +
+        ' | Date: ' + gameDate +
+        ' | Players: ' + (players.length ? players.join(', ') : 'None selected');
+
+      document.getElementById('output').textContent = summary;
+    }
+  </script>
 </body>
-
 </html>
